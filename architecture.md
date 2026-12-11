@@ -71,7 +71,7 @@ ui-library/
   "@my-app/ui-library": "file:../ui-library",
   "react": "^19.3.0",
   "react-dom": "^19.3.0",
-  "react-router-dom": "^7.18.0"
+  "react-router-dom": "^7.18.7"
 }
 ```
 

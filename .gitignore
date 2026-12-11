@@ -4,3 +4,6 @@ dist/
 .env
 .DS_Store
 *.log
+ui-library/src/**/*.js
+ui-library/src/**/*.d.ts
+ui-library/src/**/*.d.ts.map
