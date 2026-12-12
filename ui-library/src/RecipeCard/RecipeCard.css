@@ -1,0 +1,40 @@
+.recipe-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.recipe-card__title {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.recipe-card__meta {
+  margin: 0;
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.recipe-card__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.recipe-card__button {
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background: #007bff;
+  color: #fff;
+  cursor: pointer;
+}
+
+.recipe-card__button:hover {
+  background: #0063cc;
+}
