@@ -3,23 +3,23 @@ import './RecipeCard.css'
 import type { Meal } from '../Types/Types'
 
 export interface RecipeCardProps {
-  meal: Meal
+  recipe: Meal
   onSelect?: (id: string) => void
 }
 
-export default function RecipeCard({ meal, onSelect }: RecipeCardProps) {
-  const total = meal.ingredients.length
+export default function RecipeCard({ recipe, onSelect }: RecipeCardProps) {
+  const total = recipe.ingredients.length
 
   const handleClick = () => {
-    if (onSelect) onSelect(meal.id)
+    if (onSelect) onSelect(recipe.id)
   }
 
   return (
     <article className="recipe-card">
-      <h3 className="recipe-card__title">{meal.name}</h3>
+      <h3 className="recipe-card__title">{recipe.name}</h3>
       <p className="recipe-card__meta">Ингредиентов: {total}</p>
       <ul className="recipe-card__list">
-        {meal.ingredients.map((ing) => (
+        {recipe.ingredients.map((ing) => (
           <li key={ing.name}>
             {ing.name} — {ing.amount} {ing.unit}
           </li>

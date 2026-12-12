@@ -1,6 +1,6 @@
 import type { Day, Eating, Meal } from '@my-app/ui-library'
 
-export const DAYS: Day[] = ['Monday', 'Tuesday', 'Wednesday', 'Thirsday', 'Friday', 'Sunday', 'Saturday']
+export const DAYS: Day[] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Sunday', 'Saturday']
 export const EATINGS: Eating[] = ['breakfast', 'lunch', 'snack', 'dinner']
 
 export const MEALS: Meal[] = [

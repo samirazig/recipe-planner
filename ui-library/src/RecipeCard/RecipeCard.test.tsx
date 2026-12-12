@@ -16,19 +16,19 @@ const MEAL: Meal = {
 
 describe('RecipeCard', () => {
   it('отображает название блюда', () => {
-    render(<RecipeCard meal={MEAL} />)
+    render(<RecipeCard recipe={MEAL} />)
 
     expect(screen.getByText('Омлет')).toBeInTheDocument()
   })
 
   it('показывает количество ингредиентов', () => {
-    render(<RecipeCard meal={MEAL} />)
+    render(<RecipeCard recipe={MEAL} />)
 
     expect(screen.getByText('Ингредиентов: 2')).toBeInTheDocument()
   })
 
   it('перечисляет ингредиенты с количеством и единицей', () => {
-    render(<RecipeCard meal={MEAL} />)
+    render(<RecipeCard recipe={MEAL} />)
 
     expect(screen.getByText(/яйца — 3 шт/)).toBeInTheDocument()
     expect(screen.getByText(/молоко — 1 л/)).toBeInTheDocument()
@@ -38,7 +38,7 @@ describe('RecipeCard', () => {
     const user = userEvent.setup()
     const onSelect = jest.fn()
 
-    render(<RecipeCard meal={MEAL} onSelect={onSelect} />)
+    render(<RecipeCard recipe={MEAL} onSelect={onSelect} />)
 
     await user.click(screen.getByRole('button', { name: 'Открыть' }))
 
@@ -48,7 +48,7 @@ describe('RecipeCard', () => {
   it('не падает при нажатии без onSelect', async () => {
     const user = userEvent.setup()
 
-    render(<RecipeCard meal={MEAL} />)
+    render(<RecipeCard recipe={MEAL} />)
 
     await user.click(screen.getByRole('button', { name: 'Открыть' }))
 

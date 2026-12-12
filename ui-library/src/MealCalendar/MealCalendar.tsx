@@ -1,22 +1,25 @@
 import React from 'react'
 
-import { Eating, Day, Meal } from '../Types/Types'
+import type { Eating, Day, Meal, SlotKey } from '../Types/Types'
 
 export interface MealCalendarProps {
-  day: Day[];
-  eating: Eating[];
-  meal: Meal[];
-  selected?: Record<string, Meal>;
-  choice: (day: Day, eating: Eating, meal: Meal | null) => void;
+  day: Day[]
+  eating: Eating[]
+  recipes: Meal[]
+  slots: Record<SlotKey, string | null>
+  onAssign: (slotKey: SlotKey, recipeId: string) => void
+  onClear: (slotKey: SlotKey) => void
 }
 
 export const MealCalendar: React.FC<MealCalendarProps> = ({
-  day, eating, meal, selected, choice,
+  day, eating, recipes, slots, onAssign, onClear,
 }) => {
-  const handleChange = (d: Day, eat: Eating, value: string) => {
-    const found = meal.find((m) => m.id === value)
-
-    choice(d, eat, found ?? null)
+  const handleChange = (slotKey: SlotKey, value: string) => {
+    if (value === '') {
+      onClear(slotKey)
+    } else {
+      onAssign(slotKey, value)
+    }
   }
 
   return (
@@ -34,16 +37,17 @@ export const MealCalendar: React.FC<MealCalendarProps> = ({
           <tr key={eat}>
             <th>{eat}</th>
             {day.map((d) => {
-              const day_meal = `${d}-${eat}`
+              const slotKey = `${d}-${eat}` as SlotKey
+              const current = slots[slotKey] ?? ''
 
               return (
-                <td key={d}>
+                <td key={slotKey}>
                   <select
-                    value={selected?.[day_meal]?.id ?? ''}
-                    onChange={(event) => handleChange(d, eat, event.target.value)}
+                    value={current}
+                    onChange={(event) => handleChange(slotKey, event.target.value)}
                   >
                     <option value="">— не выбрано —</option>
-                    {meal.map((m) => (
+                    {recipes.map((m) => (
                       <option key={m.id} value={m.id}>{m.name}</option>
                     ))}
                   </select>

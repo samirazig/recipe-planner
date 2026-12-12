@@ -10,6 +10,7 @@ export type { MealCalendarProps } from './MealCalendar/MealCalendar'
 export { ShoppingList } from './ShoppingList/ShoppingList'
 export type { ShoppingListProps } from './ShoppingList/ShoppingList'
 
-export type { Day, Eating, Meal, Ingredient, Unit } from './Types/Types'
+export type { Day, Eating, Meal, Ingredient, Unit, SlotKey, ShoppingItem, ManualItem } from './Types/Types'
 
 export { default as RecipeCard } from './RecipeCard/RecipeCard'
+export type { RecipeCardProps } from './RecipeCard/RecipeCard'
