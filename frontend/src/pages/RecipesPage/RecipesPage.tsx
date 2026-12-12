@@ -22,7 +22,7 @@ export default function RecipesPage() {
         }}
       >
         {MEALS.map((meal) => (
-          <RecipeCard key={meal.id} meal={meal} onSelect={handleSelect} />
+          <RecipeCard key={meal.id} recipe={meal} onSelect={handleSelect} />
         ))}
       </div>
     </div>

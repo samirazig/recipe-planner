@@ -1,11 +1,35 @@
-import { Link } from 'react-router-dom'
+import { Card } from '@my-app/ui-library'
+import { Link, useParams } from 'react-router-dom'
 
-export default function NotFoundPage() {
+import { MEALS } from '../../data'
+import NotFoundPage from '../NotFoundPage/NotFoundPage'
+
+export default function RecipeDetailPage() {
+  const { id } = useParams<{ id: string }>()
+  const meal = MEALS.find((m) => m.id === id)
+
+  if (!meal) {
+    return <NotFoundPage />
+  }
+
   return (
-    <div style={{ textAlign: 'center', marginTop: '4rem' }}>
-      <h2>404 — Страница не найдена</h2>
-      <p>Такого рецепта или раздела не существует.</p>
-      <Link to="/">Вернуться на главную</Link>
+    <div style={{ marginTop: '1rem' }}>
+      <Link to="/recipes">← Назад в каталог</Link>
+      <div style={{ marginTop: '1rem' }}>
+        <Card title={meal.name}>
+          <h3>Ингредиенты:</h3>
+          <ul>
+            {meal.ingredients.map((ing) => (
+              <li key={ing.name}>
+                {ing.name} — {ing.amount} {ing.unit}
+              </li>
+            ))}
+          </ul>
+          <p style={{ marginTop: '1rem', color: '#666' }}>
+            Шаги приготовления пока не реализованы — добавятся после MVP.
+          </p>
+        </Card>
+      </div>
     </div>
   )
 }

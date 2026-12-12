@@ -3,8 +3,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 
-import '@my-app/ui-library/style.css'; 
 import './index.css'
+import '@my-app/ui-library/style.css' 
 
 import App from './App'
 

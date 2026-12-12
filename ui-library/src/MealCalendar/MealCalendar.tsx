@@ -1,5 +1,6 @@
 import React from 'react'
 
+import './MealCalendar.css'
 import type { Eating, Day, Meal, SlotKey } from '../Types/Types'
 
 export interface MealCalendarProps {
@@ -23,7 +24,7 @@ export const MealCalendar: React.FC<MealCalendarProps> = ({
   }
 
   return (
-    <table>
+    <table className="meal-calendar">
       <thead>
         <tr>
           <th></th>

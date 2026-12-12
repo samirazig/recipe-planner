@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 
 import { ShoppingList } from './ShoppingList'
+
 import type { ShoppingItem } from '../Types/Types'
 
 const ITEMS: ShoppingItem[] = [

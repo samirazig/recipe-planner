@@ -4,7 +4,7 @@ import { useMealPlan } from '../../context/mealPlanContext'
 import { DAYS, EATINGS, MEALS } from '../../data'
 
 export default function CalendarPage() {
-  const { selected, choice } = useMealPlan()
+  const { state, dispatch } = useMealPlan()
 
   return (
     <div>
@@ -12,9 +12,12 @@ export default function CalendarPage() {
       <MealCalendar
         day={DAYS}
         eating={EATINGS}
-        meal={MEALS}
-        selected={selected}
-        choice={choice}
+        recipes={MEALS}
+        slots={state.slots}
+        onAssign={(slotKey, recipeId) =>
+          dispatch({ type: 'assign', slotKey, recipeId })
+        }
+        onClear={(slotKey) => dispatch({ type: 'clear', slotKey })}
       />
     </div>
   )
