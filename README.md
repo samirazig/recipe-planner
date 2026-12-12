@@ -117,12 +117,6 @@ https://screenshots/shopping-page.png
 
 https://screenshots/shopping-checked.png
 
-https://screenshots/shopping-sum.png
-
-Страница 404
-
-https://screenshots/not-found.png
-
 Тесты и покрытие
 
 Целевой модуль ЛР6 — агрегация списка покупок frontend/src/domain/shopping.ts

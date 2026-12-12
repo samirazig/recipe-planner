@@ -18,7 +18,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="layout-footer">
-        <p>Планировщик рецептов и списков покупок — Лаба 5, 2026</p>
+        <p>Recipe Planner — планировщик меню и списков покупок, 2026</p>
       </footer>
     </div>
   )
