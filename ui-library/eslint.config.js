@@ -41,6 +41,7 @@ export default defineConfig([
           'object',     // Object imports
           'type'        // Type imports
         ],
+        'react-refresh/only-export-components': 'error', 
         'pathGroups': [
           {
             pattern: 'react',
