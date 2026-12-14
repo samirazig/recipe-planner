@@ -31,6 +31,7 @@ export default defineConfig([
     rules: {
       "indent": ["error", 2],
       'semi': ['error', 'never'],// Правильный порядок импортов
+      'react-refresh/only-export-components': 'error',
       'import/order': ['error', {
         'groups': [
           'builtin',    // Встроенные модули (path, fs и т.д.)
@@ -40,8 +41,7 @@ export default defineConfig([
           'index',      // index файлы
           'object',     // Object imports
           'type'        // Type imports
-        ],
-        'react-refresh/only-export-components': 'error', 
+        ], 
         'pathGroups': [
           {
             pattern: 'react',
