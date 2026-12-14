@@ -18,6 +18,14 @@ const config = {
   collectCoverage: false,
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.d.ts'],
   coverageDirectory: 'coverage',
+  coverageThreshold: {
+    'srs/Button/Button.tsx': {
+      statements: 90,
+      branches: 90,
+      functions: 90,
+      lines: 90,
+    },
+  },
 }
 
 export default config
