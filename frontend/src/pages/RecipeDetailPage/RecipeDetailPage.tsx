@@ -1,14 +1,15 @@
 import { Card } from '@my-app/ui-library'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 
 import { MEALS } from '../../data'
+import NotFoundPage from '../NotFoundPage/NotFoundPage'
 
 export default function RecipeDetailPage() {
   const { id } = useParams<{ id: string }>()
   const meal = MEALS.find((m) => m.id === id)
 
   if (!meal) {
-    return <Navigate to="/not-found" replace />
+    return <NotFoundPage />
   }
 
   return (
