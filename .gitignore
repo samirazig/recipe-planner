@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+dist/
+.env
+.DS_Store
+*.log
+ui-library/src/**/*.js
+ui-library/src/**/*.d.ts
+ui-library/src/**/*.d.ts.map
+ui-library/src/**/*.js.map
+!ui-library/src/**/*.config.js
+.env.local
+.idea/
+.vscode/*
+!.vscode/extensions.json

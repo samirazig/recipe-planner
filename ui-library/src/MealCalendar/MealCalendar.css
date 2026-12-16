@@ -1,0 +1,43 @@
+.meal-calendar {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.meal-calendar th,
+.meal-calendar td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.meal-calendar thead th {
+  background: var(--cream-soft);
+  font-family: var(--font-heading);
+  color: var(--mocha);
+  font-weight: 700;
+  border-bottom: 2px solid var(--mocha-light);
+}
+
+.meal-calendar tbody th {
+  background: var(--cream-soft);
+  font-weight: 600;
+  color: var(--mocha);
+  text-transform: capitalize;
+}
+
+.meal-calendar tbody tr:last-child th,
+.meal-calendar tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.meal-calendar select {
+  width: 100%;
+  min-width: 140px;
+}
